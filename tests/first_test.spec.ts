@@ -99,7 +99,9 @@ test('extracting values', async ({page}) => {
 })
 
 test('Assertions', async({page}) => {
-    const basicFormSectionButton = page.locator('nb-card',{hasText: 'Basic form'}).getByRole('button')
+    const basicFormSection = page.locator('nb-card',{hasText: 'Basic form'})
+    const basicFormSectionButton = basicFormSection.getByRole('button')
+    const emailField = basicFormSection.getByRole('textbox', {name: 'Email'})
 
     //Generic Assertions
     const value = 5
@@ -114,4 +116,11 @@ test('Assertions', async({page}) => {
     //Soft Assertion
     await expect(basicFormSectionButton).toHaveText('Submit')
     await basicFormSectionButton.click()
+    await expect(emailField).toBeVisible()
+    await expect(basicFormSectionButton).toBeVisible()
+    const basicForm = page.locator('nb-card', {
+     hasText: 'Basic form'
+ })
+    const passwordField = page.getByPlaceholder('Password').first()
+    await expect(passwordField).toBeVisible()
 })
