@@ -1,45 +1,51 @@
-import { expect,test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-test.beforeEach(async({ page }) => {
+test.beforeEach(async ({ page }) => {
     await page.goto('https://playground.bondaracademy.com/')
 })
 
 test.describe('Form Layouts page', () => {
 
-    test.beforeEach(async({ page }) =>{
+    test.beforeEach(async ({ page }) => {
         await page.getByText('Forms').click()
         await page.getByText('Form Layouts').click()
     })
-   
-    test('Input fields', async({ page }) => {
-        const usingTheGridEmailInput = page.locator('nb-card', {hasText: "Using the Grid"}).getByRole('textbox', {name: "Email"})
+
+    test('Input fields', async ({ page }) => {
+        const usingTheGridEmailInput = page.locator('nb-card', {
+            hasText: 'Using the Grid'
+        }).getByRole('textbox', { name: 'Email' })
+
         await usingTheGridEmailInput.fill('test@test.com')
         await usingTheGridEmailInput.clear()
-        await usingTheGridEmailInput.pressSequentially('test2@test.com', {delay: 100})
-        //extract the value
-        const inputValue = await usingTheGridEmailInput.inputValue()
+        await usingTheGridEmailInput.pressSequentially('test2@test.com', { delay: 100 })
 
-        //assertions
         await expect(usingTheGridEmailInput).toHaveValue('test2@test.com')
-        await expect(usingTheGridEmailInput).toHaveValue(/test.com/)
-
     })
-})
 
-test('radio buttons', async({page}) => {
-    const usingTheGridForm = page.locator('nb-card', {hasText: "Using the Grid"})
-    
-    await usingTheGridForm.getByLabel('option 1').check({force: true})
-    await usingTheGridForm.getByRole('radio', {name: "option 2"}).check({force})
+    test('radio buttons', async ({ page }) => {
+        const usingTheGridForm = page.locator('nb-card', {
+            hasText: 'Using the Grid'
+        })
 
-    const radioStatus = await usingTheGridForm.getByRole('radio', {name: "option 2"}).isChecked()
-    expect(radioStatus).toBeTruthy()
+        await expect(usingTheGridForm).toBeVisible()
 
-    await expect(usingTheGridForm.getByRole('radio', {name: "Option 2"})).toBeChecked()
-    await expect(usingTheGridForm.getByRole('radio', {name: "Option 1"})).not.toBeChecked()
-    
-})
+        const option1 = usingTheGridForm.locator('nb-radio')
+            .filter({ hasText: 'Option 1' })
 
+        const option2 = usingTheGridForm.locator('nb-radio')
+            .filter({ hasText: 'Option 2' })
+
+        await option1.locator('label').click()
+        await expect(option1.locator('input')).toBeChecked()
+
+        await option2.locator('label').click()
+        await expect(option2.locator('input')).toBeChecked()
+
+        await expect(option1.locator('input')).not.toBeChecked()
+    })
+
+}) // Close Form Layouts describe block HERE
 test('checkboxes', async({page}) => {
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Toastr').click()
@@ -119,5 +125,95 @@ test('web tables', async({page}) => {
     await page.locator('tbody').getByPlaceholder('E-mail').fill('test@test.com')
     await page.locator('tbody').locator('.nb-checkmark').click()
     await expect(tableRowById.locator('td').nth(5)).toHaveText('test@test.com')
+
+    //3 loop through table rows
+    const ages = ["20","30","40","200"]
+    
+    for(let age of ages){
+        await page.getByPlaceholder('Age').fill(age)
+
+        if(age == "200"){
+            await expect(page.locator('tbody')).toContainText('No data found')
+        }else{
+            await expect(page.locator('tbody tr').first().locator('td').last()).toHaveText(age)
+            const allTableRows =await page.locator('tbody tr').all()
+            for(let row of allTableRows){
+                await expect(row.locator('td').last()).toHaveText(age)
+
+            }
+        }
+    }
+})
+
+test('datepicker' , async({page}) => {
+    await page.getByText('Forms').click()
+    await page.getByText('datepicker').click()
+
+    const calenderInputField = page.getByPlaceholder('Form Picker')
+    await calenderInputField.click()
+    
+    const date = new Date();
+    date.setDate(date.getDate()+2);
+    const expectedDay = date.getDate().toString()
+    const expectedMonth = date.toLocaleString('En-US', {month: 'short'})
+    const expectedMonthLong = date.toLocaleString('En-US', {month: 'long'})
+    const expectedYear = date.getFullYear()
+    const expectedDate = `${expectedMonth} ${expectedDay}, ${expectedYear}`
+
+    let currentMonthAndYear = await page.locator('nb-calendar-view-mode').textContent()
+    const expectedMonthAndYear =`${expectedMonthLong} ${expectedYear}`
+   while (!currentMonthAndYear?.includes(expectedMonthAndYear)) {
+    await page.locator('.next-month').click()
+    currentMonthAndYear = await page.locator('nb-calendar-view-mode').textContent()
+}
+    await page.locator('.day-cell:not(.bounding-month)').getByText(expectedDay, { exact: true }).click()
+    await expect(calenderInputField).toHaveValue(expectedDate)
+})
+
+test('slider',async ({page}) => {
+    //1 setting the attribute values
+    const tempGauge = page.locator('[tabTitle="Temperature"] ngx-temperature-dragger circle')
+    await tempGauge.evaluate(element => {
+        element.setAttribute('cx', '232.630')
+        element.setAttribute('cy', '232.630')
+    })
+    await tempGauge.click()
+
+    //2 mouse movement
+    const tempBox = page.locator('[tabTitle="Temperature"] ngx-temperature-dragger')
+    await tempBox.scrollIntoViewIfNeeded()
+
+    const box = await tempBox.boundingBox()
+    const x = box.x + box.width / 2
+    const y = box?.y+  box?.height /2
+    await page.mouse.move(x,y)
+    await page.mouse.down()
+    await page.mouse.move(x+100, y)
+    await page.mouse.move(x+100, y+100)
+    await page.mouse.up()
+    await expect(tempBox).toContainText('30')
+
+})
+
+test('iFrames', async({page}) => {
+    await page.getByText('Modal & Overlays').click()
+    await page.getByText('Dialog').click()
+
+    const frameLocator = page.frameLocator('[data-cy="esc-close-iframe"]')
+
+    await frameLocator.getByRole('button', {name: 'Open Dialog with esc close'}).click()
+})
+
+test('Drag & drop', async({page}) => {
+    await page.getByText('Extra Components').click()
+    await page.getByText('Drag & Drop').click()
+    //1
+    await page.getByText('Clean my room').dragTo(page.locator('#drop-list'))
+
+    //2
+    await page.getByText('Get groceries').hover()
+    await page.mouse.down()
+    await page.locator('#drop-list').hover()
+    await page.mouse.up()
 
 })
