@@ -32,7 +32,7 @@ export default defineConfig({
   use: {
     actionTimeout:3000,
      /* Show browser while running */
-  headless: !!process.env.CI,
+  headless: false,
 
   /* Ignore SSL certificate errors */
   ignoreHTTPSErrors: true,

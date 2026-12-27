@@ -1,18 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+test('Get Test Tags', async ({ request }) => {
+  const tagsResponse =await request.get('https://conduit-api.bondaracademy.com/api/tags')
+  const tagsResponseJSON = await tagsResponse.json()
+  expect(tagsResponse.status()).toEqual(200)
+  console.log(tagsResponseJSON)
 });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-});
