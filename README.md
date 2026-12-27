@@ -1,46 +1,87 @@
 # Playwright Automation Learning
 
-A hands-on UI test automation project using **Playwright, TypeScript and JavaScript**, developed as part of my journey from manual QA testing into test automation.
+[![Playwright CI Tests](https://github.com/sandev27/playwright-automation-learning/actions/workflows/playwright.yml/badge.svg)](https://github.com/sandev27/playwright-automation-learning/actions)
+
+A hands-on UI test automation project using **Playwright and TypeScript**, developed as part of my transition from manual QA testing into test automation.
 
 ## Project Overview
 
-This repository demonstrates my practical learning and experimentation with Playwright for web application testing.
+This repository demonstrates my practical experience developing and maintaining automated UI tests using Playwright.
 
-It includes hands-on exercises covering element locators, assertions, auto-waiting, browser interactions, UI components and test debugging.
+The project includes browser interactions, element locators, assertions, auto-waiting, reusable page objects, debugging and automated test execution through GitHub Actions.
 
 ## Technologies Used
 
 - Playwright Test
-- TypeScript
-- JavaScript
+- TypeScript and JavaScript
 - Node.js and npm
 - Git and GitHub
+- GitHub Actions (CI/CD)
 - Visual Studio Code
-- Playwright Inspector and Trace Viewer
+- Playwright Inspector
+- Trace Viewer and HTML Reports
+- Page Object Model (POM)
 
 ## Test Scenarios
 
-- **Login Testing:** Practising successful login validation using SauceDemo.
+- **Login Testing:** Validating login functionality using SauceDemo.
 - **Page Validation:** Verifying page titles and URLs.
-- **Shopping Cart Testing:** Practising product selection and cart verification.
+- **Shopping Cart Testing:** Product selection and cart verification.
 - **Form Testing:** Interacting with input fields, buttons and form elements.
-- **Locators:** Exploring CSS selectors, text, roles, labels, placeholders and test IDs.
+- **Locators:** CSS selectors, text, roles, labels, placeholders and test IDs.
 - **Assertions:** Validating element visibility, text content and input values.
-- **Auto-Waiting:** Understanding Playwright's automatic waiting behaviour and timeouts.
-- **Codegen:** Generating and executing automated tests using Playwright Codegen.
-- **UI Components:** Practising input fields, radio buttons, checkboxes, dropdowns, tooltips and dialog boxes.
-- **Web Tables:** Practising interactions with table elements (Part 1).
-- **Cross-Browser Testing:** Running tests using Chromium, Firefox and WebKit.
-- **Debugging:** Using Playwright Inspector, Trace Viewer and HTML reports to investigate test failures.
+- **Auto-Waiting:** Exploring automatic waiting behaviour and timeouts.
+- **Codegen:** Generating and executing tests using Playwright Codegen.
+- **UI Components:** Input fields, radio buttons, checkboxes, dropdowns, tooltips and dialog boxes.
+- **Web Tables:** Interacting with table elements.
+- **Datepicker:** Automating date selection.
+- **Page Object Model:** Organising page interactions into reusable classes.
+- **Cross-Browser Testing:** Practising browser configuration and test execution.
+- **Debugging:** Using Playwright Inspector, Trace Viewer and HTML reports.
+
+## Page Object Model (POM)
+
+Implemented the Page Object Model design pattern to organise test automation code and improve maintainability.
+
+The framework includes:
+
+- `navigation-page.ts` - Navigation between application pages.
+- `form-layouts-page.ts` - Form interaction methods.
+- `datepicker-page.ts` - Datepicker interaction methods.
+- `page-manager.ts` - Centralised access to page objects.
+- `helper-base.ts` - Shared page helper functionality.
+- `test-step-decorator.ts` - Reusable test-step decorator.
+
+The POM approach separates test scenarios from page-specific interactions, making tests easier to read, maintain and reuse.
 
 ## Practice Test Files
 
-| Test File                  | Description                                      |
-| -------------------------- | ------------------------------------------------ |
-| `first_test.spec.ts`       | Locators, assertions and element interactions    |
-| `auto-waiting.spec.ts`     | Auto-waiting and timeout practice                |
-| `codegen-practice.spec.ts` | Automated tests generated using Codegen          |
-| `ui-components.spec.ts`    | UI component interaction and validation practice |
+| Test File                        | Description                                   |
+| -------------------------------- | --------------------------------------------- |
+| `first_test.spec.ts`             | Locators, assertions and element interactions |
+| `auto-waiting.spec.ts`           | Auto-waiting and timeout practice             |
+| `codegen-practice.spec.ts`       | Tests generated using Codegen                 |
+| `ui-components.spec.ts`          | UI component interaction and validation       |
+| `test-with-page-objects.spec.ts` | Page Object Model implementation              |
+| `login.spec.ts`                  | Login automation                              |
+| `cart.spec.ts`                   | Shopping cart automation                      |
+
+## CI/CD Integration - GitHub Actions
+
+Implemented a GitHub Actions workflow to automatically execute Playwright tests when changes are pushed to the `main` branch or submitted through a pull request.
+
+The pipeline performs the following steps:
+
+1. Checks out the repository.
+2. Configures Node.js.
+3. Installs project dependencies.
+4. Installs Playwright Chromium and required browser dependencies.
+5. Executes the UI component tests in headless Chromium.
+6. Uploads the Playwright HTML report as a workflow artifact.
+
+**Latest successful pipeline:** Run #4 - Chromium headless configuration fix.
+
+[View GitHub Actions workflow](https://github.com/sandev27/playwright-automation-learning/actions)
 
 ## Applications Used
 
@@ -49,10 +90,10 @@ It includes hands-on exercises covering element locators, assertions, auto-waiti
 
 ## Running the Tests
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
-npm install
+npm ci
 npx playwright install
 ```
 
@@ -68,13 +109,19 @@ Run tests in Chromium:
 npx playwright test --project=chromium
 ```
 
-Run a specific test file:
+Run UI component tests:
 
 ```bash
 npx playwright test tests/ui-components.spec.ts --project=chromium
 ```
 
-View the HTML test report:
+Run Page Object Model tests:
+
+```bash
+npx playwright test tests/test-with-page-objects.spec.ts --project=chromium
+```
+
+View the HTML report:
 
 ```bash
 npx playwright show-report
@@ -94,34 +141,29 @@ npx playwright test --debug
 - [x] Assertions and validations
 - [x] Auto-waiting and timeouts
 - [x] Playwright Codegen
-- [x] Input fields
-- [x] Radio buttons
-- [x] Checkboxes
-- [x] Lists and dropdowns
-- [x] Tooltips
-- [x] Dialog boxes
-- [x] Web Tables (Part 1)
-- [x] Cross-browser test execution
-- [x] HTML test reporting
+- [x] UI component testing
+- [x] Web tables and datepicker
+- [x] HTML reporting
 - [x] Playwright Inspector and Trace Viewer
 - [x] Git and GitHub integration
-- [x] UI Components module completed
-- [x] Web Tables and Datepicker
-- [x] 11 UI component tests passing in Chromium
-- [x] Debugging and fixing locator issues
-- [ ] Page Object Model (POM)
+- [x] Page Object Model (POM)
+- [x] PageManager and reusable page classes
+- [x] Reusable test-step helpers
+- [x] GitHub Actions CI/CD integration
+- [x] Successful Chromium test execution in CI
 - [ ] Data-driven testing
-- [ ] GitHub Actions CI/CD integration
+- [ ] API test automation with Playwright
+- [ ] Further framework improvements
 
 ## Learning Goals
 
 My goal is to strengthen my automation testing skills by:
 
-- Developing reliable and maintainable automated test scripts.
-- Applying the Page Object Model design pattern.
-- Creating reusable test components.
+- Developing reliable and maintainable automated tests.
+- Applying reusable automation design patterns.
 - Improving debugging and test failure analysis.
 - Learning data-driven testing techniques.
-- Integrating automated tests into CI/CD workflows.
+- Expanding API testing knowledge.
+- Building practical experience with CI/CD workflows.
 
-This is an ongoing learning project, and I will continue updating the repository as I develop new skills.
+This is an ongoing learning project that I will continue improving as I develop my automation testing skills.
