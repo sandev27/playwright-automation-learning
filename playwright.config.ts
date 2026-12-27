@@ -32,7 +32,7 @@ export default defineConfig({
   use: {
     actionTimeout:3000,
      /* Show browser while running */
-  headless: false,
+  headless: !!process.env.CI,
 
   /* Ignore SSL certificate errors */
   ignoreHTTPSErrors: true,
@@ -44,9 +44,9 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], headless: false },
-    },
+  name: 'chromium',
+  use: { ...devices['Desktop Chrome'] },
+},
 
     //{
      // name: 'firefox',
