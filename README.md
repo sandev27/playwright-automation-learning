@@ -2,13 +2,12 @@
 
 [![Playwright CI Tests](https://github.com/sandev27/playwright-automation-learning/actions/workflows/playwright.yml/badge.svg)](https://github.com/sandev27/playwright-automation-learning/actions)
 
-A hands-on UI test automation project using **Playwright and TypeScript**, developed as part of my transition from manual QA testing into test automation.
+A hands-on UI and REST API test automation project using **Playwright and TypeScript**, developed as part of my transition from manual QA testing into test automation.
 
 ## Project Overview
 
-This repository demonstrates my practical experience developing and maintaining automated UI tests using Playwright.
+This repository demonstrates my hands-on learning in UI and REST API automation using Playwright, including browser interactions, reusable page objects, HTTP requests, assertions, debugging and CI/CD integration with GitHub Actions.
 
-The project includes browser interactions, element locators, assertions, auto-waiting, reusable page objects, debugging and automated test execution through GitHub Actions.
 
 ## Technologies Used
 
@@ -21,6 +20,8 @@ The project includes browser interactions, element locators, assertions, auto-wa
 - Playwright Inspector
 - Trace Viewer and HTML Reports
 - Page Object Model (POM)
+- REST API Testing using Playwright
+- HTTP GET Requests and Status Code Validation
 
 ## Test Scenarios
 
@@ -38,6 +39,7 @@ The project includes browser interactions, element locators, assertions, auto-wa
 - **Page Object Model:** Organising page interactions into reusable classes.
 - **Cross-Browser Testing:** Practising browser configuration and test execution.
 - **Debugging:** Using Playwright Inspector, Trace Viewer and HTML reports.
+- **API Testing:** Sending HTTP GET requests to the Conduit API and validating response status codes.
 
 ## Page Object Model (POM)
 
@@ -65,6 +67,7 @@ The POM approach separates test scenarios from page-specific interactions, makin
 | `test-with-page-objects.spec.ts` | Page Object Model implementation              |
 | `login.spec.ts`                  | Login automation                              |
 | `cart.spec.ts`                   | Shopping cart automation                      |
+| `api-tags.spec.ts`               | REST API GET request and response validation  |
 
 ## CI/CD Integration - GitHub Actions
 
@@ -79,8 +82,7 @@ The pipeline performs the following steps:
 5. Executes the UI component tests in headless Chromium.
 6. Uploads the Playwright HTML report as a workflow artifact.
 
-**Latest successful pipeline:** Run #4 - Chromium headless configuration fix.
-
+**CI/CD Status:** Automated Playwright UI tests run on GitHub Actions. The latest workflow result is displayed in the status badge above.
 [View GitHub Actions workflow](https://github.com/sandev27/playwright-automation-learning/actions)
 
 ## Applications Used
@@ -120,7 +122,10 @@ Run Page Object Model tests:
 ```bash
 npx playwright test tests/test-with-page-objects.spec.ts --project=chromium
 ```
+Run API tests:
 
+```bash
+npx playwright test tests/api-tags.spec.ts --project=chromium
 View the HTML report:
 
 ```bash
@@ -151,9 +156,10 @@ npx playwright test --debug
 - [x] Reusable test-step helpers
 - [x] GitHub Actions CI/CD integration
 - [x] Successful Chromium test execution in CI
-- [ ] Data-driven testing
-- [ ] API test automation with Playwright
-- [ ] Further framework improvements
+- [x] Basic API testing using Playwright
+- [x] GET requests and HTTP status code validation
+- [ ] POST, PUT and DELETE API automation
+- [ ] API response body and schema validation
 
 ## Learning Goals
 
